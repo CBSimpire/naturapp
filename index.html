@@ -190,7 +190,6 @@ ul.funn li:last-child{border-bottom:1px solid var(--blekk)}
 .kort .kreditt{margin-top:8px}
 #lys{padding:0!important}
 
-main>.rutenett{gap:36px}
 .vaer p,.vaer .morgen{font-size:16px;color:var(--dempet)}
 .vaer b,.vaer .temp{display:block;font-size:22px;line-height:1.45;font-weight:700;color:var(--blekk)}
 .topp:has(#sol.skjult)+.vaer{margin-top:0;border-top:2px solid var(--blekk)}
@@ -239,9 +238,9 @@ main>.rutenett{gap:36px}
 .sett .bytt,.sett details{font-size:17px}
 @media(max-width:380px){.sett .huk{font-size:19px;gap:10px}#funn li{grid-template-columns:92px 1fr}}
 @media(min-width:820px){
-  .rutenett{grid-template-columns:1.1fr 1fr;grid-template-rows:auto}
-  #fuglkort{grid-column:1;grid-row:1}
-  #funnkort{grid-column:2;grid-row:1}
+  .fugl:has(.bilde:not(.skjult)){display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:repeat(5,auto) 1fr;gap:12px 40px}
+  .fugl:has(.bilde:not(.skjult))>*{grid-column:2}
+  .fugl .bilde{grid-column:1!important;grid-row:1/7}
 }
 </style>
 </head>
@@ -264,6 +263,15 @@ main>.rutenett{gap:36px}
   <section class="hilsen skjult" id="hilsenkort">
     <p class="tekst" id="hilsen"></p>
     <p class="dempet" id="nedtelling"></p>
+  </section>
+
+  <section class="kort fugl skjult" id="fuglkort">
+    <p class="etikett">Dagens fugl</p>
+    <img class="bilde skjult" id="fuglbilde" alt="">
+    <h3 id="fuglnavn"></h3>
+    <p id="fugltekst"></p>
+    <div id="fugllyd"></div>
+    <p class="kreditt" id="fuglkreditt"></p>
   </section>
 
   <section class="kort sett skjult" id="settkort">
@@ -298,22 +306,11 @@ main>.rutenett{gap:36px}
     </div>
   </section>
 
-  <div class="rutenett">
-    <section class="kort fugl skjult" id="fuglkort">
-      <p class="etikett">Dagens fugl</p>
-      <img class="bilde skjult" id="fuglbilde" alt="">
-      <h3 id="fuglnavn"></h3>
-      <p id="fugltekst"></p>
-      <div id="fugllyd"></div>
-      <p class="kreditt" id="fuglkreditt"></p>
-    </section>
-
-      <section class="kort skjult" id="funnkort">
-        <h2 id="funntittel">Sett i nærheten</h2>
-        <ul class="funn" id="funn"></ul>
-        <p class="kreditt">Kilde: <a href="https://www.gbif.org" target="_blank" rel="noopener">GBIF.org</a>, blant annet <a href="https://www.artsobservasjoner.no" target="_blank" rel="noopener">Artsobservasjoner</a> (Artsdatabanken)</p>
-      </section>
-  </div>
+  <section class="kort skjult" id="funnkort">
+    <h2 id="funntittel">Sett i nærheten</h2>
+    <ul class="funn" id="funn"></ul>
+    <p class="kreditt">Kilde: <a href="https://www.gbif.org" target="_blank" rel="noopener">GBIF.org</a>, blant annet <a href="https://www.artsobservasjoner.no" target="_blank" rel="noopener">Artsobservasjoner</a> (Artsdatabanken)</p>
+  </section>
 
   <section class="skjult" id="nyhetskort" style="display:flex;flex-direction:column;gap:12px">
     <h2>Nytt fra Trøndelag</h2>
