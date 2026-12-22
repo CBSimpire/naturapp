@@ -1,0 +1,9 @@
+{
+ "oppdatert": "2026-12-20T12:00+01:00",
+ "dato": "2026-12-20",
+ "fugl": {"navn": "Dompap", "latin": "Pyrrhula pyrrhula", "wiki": "Dompap", "tekst": "Det røde brystet lyser opp i snøen. Dompapen kommer gjerne til fuglebrettet om vinteren, og den liker solsikkefrø."},
+ "sol": {"opp": "10:10", "ned": "14:15", "dagslys_min": 245, "endring_min": 0.3},
+ "vaer": {"temp": -6, "tekst": "Lett snø", "symbol": "lightsnow", "i_morgen_min": -11, "i_morgen_maks": -9, "i_morgen_tekst": "Klarvær"},
+ "funn": [{"navn": "Kjøttmeis", "sted": "Malm", "dato": "2026-12-20"}, {"navn": "Sidensvans", "sted": "Follafoss", "dato": "2026-12-19"}, {"navn": "Havørn", "sted": "Beitstadfjorden", "dato": "2026-12-18"}],
+ "nyheter": [{"tittel": "Eksempel på en nyhetsoverskrift fra NRK Trøndelag", "lenke": "https://www.nrk.no/trondelag/"}]
+}

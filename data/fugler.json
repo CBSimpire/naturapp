@@ -1,0 +1,22 @@
+[
+  {"navn": "Dompap", "latin": "Pyrrhula pyrrhula", "wiki": "Dompap", "mnd": [10,11,12,1,2,3], "tekst": "Det røde brystet lyser opp i snøen. Dompapen kommer gjerne til fuglebrettet om vinteren, og den liker solsikkefrø."},
+  {"navn": "Kjøttmeis", "latin": "Parus major", "wiki": "Kjøttmeis", "mnd": [1,2,3,4,5,6,7,8,9,10,11,12], "tekst": "Den vanligste gjesten på fuglebrettet. Om våren synger den «titi-tyy, titi-tyy», som noen synes høres ut som en sykkelpumpe."},
+  {"navn": "Blåmeis", "latin": "Cyanistes caeruleus", "wiki": "Blåmeis", "mnd": [1,2,3,4,5,6,7,8,9,10,11,12], "tekst": "Liten, kvikk og blå på hodet. Blåmeisen henger gjerne opp ned når den spiser av meisebollen."},
+  {"navn": "Sidensvans", "latin": "Bombycilla garrulus", "wiki": "Sidensvans", "mnd": [10,11,12,1,2,3], "tekst": "Kommer i flokker fra nord om vinteren og spiser rognebær. Den har en liten topp og gule og røde prikker på vingene."},
+  {"navn": "Spettmeis", "latin": "Sitta europaea", "wiki": "Spettmeis", "mnd": [1,2,3,4,5,6,7,8,9,10,11,12], "tekst": "Den eneste fuglen hos oss som kan klatre med hodet ned langs trestammen. Den gjemmer frø i barken til senere."},
+  {"navn": "Flaggspett", "latin": "Dendrocopos major", "wiki": "Flaggspett", "mnd": [1,2,3,4,5,6,7,8,9,10,11,12], "tekst": "Svart, hvit og rød. Om våren trommer den på tørre greiner så det høres lang vei."},
+  {"navn": "Skjære", "latin": "Pica pica", "wiki": "Skjære", "mnd": [1,2,3,4,5,6,7,8,9,10,11,12], "tekst": "Smart og nysgjerrig. Skjæra er en av få fugler som kjenner seg selv igjen i et speil."},
+  {"navn": "Ravn", "latin": "Corvus corax", "wiki": "Ravn", "mnd": [1,2,3,4,5,6,7,8,9,10,11,12], "tekst": "Norges største spurvefugl. Ravnen leker gjerne i lufta og kan lage mange ulike lyder."},
+  {"navn": "Havørn", "latin": "Haliaeetus albicilla", "wiki": "Havørn", "mnd": [1,2,3,4,5,6,7,8,9,10,11,12], "tekst": "Med vingespenn over to meter er havørna Norges største rovfugl. Den ses ofte over fjorden i Trøndelag."},
+  {"navn": "Gråspurv", "latin": "Passer domesticus", "wiki": "Gråspurv", "mnd": [1,2,3,4,5,6,7,8,9,10,11,12], "tekst": "Har bodd tett på folk i tusenvis av år. Gråspurven holder gjerne til i flokk rundt gårder og hus."},
+  {"navn": "Gulspurv", "latin": "Emberiza citrinella", "wiki": "Gulspurv", "mnd": [1,2,3,4,5,6,7,8,9,10,11,12], "tekst": "Gul som en sitron. Sangen ender med en lang tone, og på gamlemåten sa man at den synger «sju-sju-sju-sju-sju-sjuuuu»."},
+  {"navn": "Gråtrost", "latin": "Turdus pilaris", "wiki": "Gråtrost", "mnd": [1,2,3,4,5,6,7,8,9,10,11,12], "tekst": "Skravlete trost som liker epler og rognebær. Den forsvarer reiret sitt ved å bombe inntrengere med møkk."},
+  {"navn": "Svarttrost", "latin": "Turdus merula", "wiki": "Svarttrost", "mnd": [3,4,5,6,7,8,9], "tekst": "Hannen er kullsvart med gult nebb. Sangen en lys vårkveld er noe av det vakreste som finnes."},
+  {"navn": "Rødstrupe", "latin": "Erithacus rubecula", "wiki": "Rødstrupe", "mnd": [4,5,6,7,8,9,10], "tekst": "Det oransje brystet gjør den lett å kjenne igjen. Rødstrupa følger gjerne med når noen graver i hagen."},
+  {"navn": "Linerle", "latin": "Motacilla alba", "wiki": "Linerle", "mnd": [4,5,6,7,8,9], "tekst": "Et sikkert vårtegn! Linerla vipper med stjerten hele tiden og trives på gårdsplasser og tak."},
+  {"navn": "Tjeld", "latin": "Haematopus ostralegus", "wiki": "Tjeld", "mnd": [3,4,5,6,7,8], "tekst": "Kommer tidlig om våren med høylytt «kli-kli-kli». Det oransje nebbet er perfekt til å åpne skjell."},
+  {"navn": "Trane", "latin": "Grus grus", "wiki": "Trane", "mnd": [4,5,6,7,8,9], "tekst": "Høy og elegant. Tranene danser om våren, og trompetlåtene deres høres på flere kilometers avstand."},
+  {"navn": "Låvesvale", "latin": "Hirundo rustica", "wiki": "Låvesvale", "mnd": [5,6,7,8,9], "tekst": "Lager reir av leire i fjøs og låver. Den flyr helt til Afrika om høsten og kommer tilbake til samme låve."},
+  {"navn": "Gjøk", "latin": "Cuculus canorus", "wiki": "Gjøk", "mnd": [5,6], "tekst": "Høres oftere enn den ses. Gjøken legger egget sitt i reiret til andre fugler og lar dem gjøre jobben."},
+  {"navn": "Bokfink", "latin": "Fringilla coelebs", "wiki": "Bokfink", "mnd": [4,5,6,7,8,9], "tekst": "En av de vanligste fuglene i skogen. Sangen er en munter remse som ender med en liten sløyfe."}
+]
