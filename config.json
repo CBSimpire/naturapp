@@ -3,11 +3,11 @@
   "lat": 64.0725,
   "lon": 11.2167,
   "radius_km": 30,
-  "hilsen": "Hei farfar og farmor! Vi gleder oss til å se dere snart. Klem fra oss alle",
+  "hilsen": "Hei farfar og farmor! Dåkk e RÅ. Glad i dåkk",
   "nedtelling": {
-    "tekst": "til vi kommer på besøk",
+    "tekst": "te vi kjæm på besøk",
     "dato": "2027-01-02"
   },
   "nyheter_rss": "https://www.nrk.no/trondelag/toppsaker.rss",
-  "kontakt_for_met": "github.com/DITT-BRUKERNAVN/naturapp"
+  "kontakt_for_met": "github.com/CBSimpire/naturapp"
 }
