@@ -211,6 +211,29 @@ main>.rutenett{gap:36px}
 .sett .kort-info{font-size:17px}
 .sett .huk .navn{order:0}
 .sett .pil{margin-left:0}
+.sett .detaljer{gap:12px;padding:0 0 16px}
+.sett legend{margin-bottom:6px}
+.sett .valg{gap:8px}
+.sett .valg button{min-height:48px;padding:4px 14px}
+.sett .antall button{width:50px;height:50px}
+.sett .detaljer .lydboks{gap:2px}
+.sett .detaljer .lydboks button{min-height:50px}
+.sett .detaljer .lydboks p{font-size:14px;line-height:1.3}
+.sett .detaljer .lydboks .lydlenke{font-size:18px}
+.sett .detaljer>.tips{font-size:17px}
+.sett .fold+.fold{margin-top:-12px}
+.sett .linje{width:100%;min-height:50px;border:0;border-top:1px solid #B9C1CE;background:none;color:inherit;padding:6px 0;display:flex;align-items:center;gap:10px;text-align:left;font-size:18px;font-weight:700}
+.sett .linje .verdi{margin-left:auto;text-align:right;font-weight:400}
+.sett .linje .pil{transform:none}
+.sett .linje.utbrettet .pil{transform:rotate(180deg)}
+.sett .fold>div{padding:2px 0 14px}
+.sett .bildedel{margin-top:-12px;border-top:1px solid #B9C1CE;padding-top:12px}
+.sett .bildeknapp{min-height:50px;font-size:18px}
+.sett .egnebilder{flex-direction:row;flex-wrap:wrap;gap:12px}
+.sett .egnebilder .stort{width:100%}
+.sett .forstørr{display:block;width:100%;border:0;background:none;padding:0}
+.sett .egnebilder>div:not(.stort) img{width:96px;height:72px;object-fit:cover}
+.sett .nyfugl{display:flex;flex-direction:column;gap:12px}
 #historikk{margin-top:20px}
 #historikk h3{font-family:var(--tittel);font-size:25px;font-weight:600}
 .sett .bytt,.sett details{font-size:17px}
@@ -254,9 +277,15 @@ main>.rutenett{gap:36px}
     <div class="sett skjult" id="settinnhold">
       <p class="sum" id="settsum" aria-live="polite"></p>
       <p class="tips skjult" id="settpersoner"></p>
-      <p class="tips">Trykk på en fugl for å høre den eller skrive den opp.</p>
+      <p class="tips">Trykk på en fugl dere har sett i dag. Lista starter på nytt hver dag, og funnene blir stående under «Siste funn».</p>
       <ul id="settliste"></ul>
       <button class="flere" id="settflere" type="button"></button>
+      <button class="flere" id="nyfugl" type="button">+ Legg til en annen fugl</button>
+      <form class="nyfugl skjult" id="nyfuglskjema">
+        <label for="nyfuglnavn">Hva heter fuglen?</label>
+        <input id="nyfuglnavn" type="text" maxlength="30" autocomplete="off" placeholder="For eksempel stær">
+        <div class="nederst"><button class="fjern" id="nyfuglavbryt" type="button">Avbryt</button><button class="ferdig" type="submit">Legg til</button></div>
+      </form>
       <p class="tips skjult" id="settifjor"></p>
       <div class="skjult" id="historikk">
         <h3>Siste funn</h3>
@@ -298,7 +327,7 @@ main>.rutenett{gap:36px}
       <p>Fuglefunn: <a href="https://www.gbif.org" target="_blank" rel="noopener">GBIF.org</a> og dem som har registrert funnene, blant annet i Artsobservasjoner.</p>
       <p>Bilder og lyder: Wikimedia Commons. Opphaver og lisens står ved hvert bilde og hver lyd. Bildene kan være beskåret.</p>
       <p>Nyheter: Overskrifter og lenker fra <a href="https://www.nrk.no/trondelag/" target="_blank" rel="noopener">NRK Trøndelag</a>. Denne siden er privat og har ingen tilknytning til NRK.</p>
-      <p>Fuglelista og bildene dere legger inn, lagres i Google Firebase og kan ses av alle som har familiekoden. Koden og navnet som ble valgt sist, huskes på telefonen. Bilder og lyder hentes direkte fra Wikimedia, som da ser nettadressen (IP) til telefonen. Siden har ingen reklame eller sporing.</p>
+      <p>Fuglelista og bildene dere legger inn, lagres i Google Firebase og kan ses av alle som har familiekoden. Koden og navnet som ble valgt sist, huskes på telefonen. Bilder, lyder og navn på fugler dere legger til, hentes direkte fra Wikimedia, som da ser nettadressen (IP) til telefonen. Siden har ingen reklame eller sporing.</p>
     </details>
   </footer>
 </main>
@@ -330,21 +359,22 @@ function nårTekst(datoStr){
 // Et bilde brukes bare når både fotograf og lisens er kjent.
 const BILDE_NØKKEL = 'naturapp-bilder';
 const fuglerLovet = fetch('data/fugler.json').then(r => r.json());
-const bilderLovet = fuglerLovet.then(hentBilder).catch(() => ({}));
+const bilderLovet = fuglerLovet.then(f => hentBilder(f)).catch(() => ({}));
 fuglerLovet.catch(() => {});
 
-const wikiSpør = async (vert, felt) => {
+const wikiHent = async (vert, felt) => {
   const r = await fetch('https://' + vert + '/w/api.php?' + new URLSearchParams({action: 'query', format: 'json', formatversion: '2', origin: '*', ...felt}));
   if (!r.ok) throw new Error(r.status);
-  return (await r.json()).query || {};
+  return r.json();
 };
+const wikiSpør = async (vert, felt) => (await wikiHent(vert, felt)).query || {};
 const renTekst = html => new DOMParser().parseFromString(html || '', 'text/html').body.textContent.replace(/\s+/g, ' ').trim();
 const httpsLenke = u => { u = String(u || '').replace(/^(http:)?\/\//, 'https://'); return u.startsWith('https://') ? u : ''; };
 
-async function hentBilder(fugler){
+async function hentBilder(fugler, nøkkel = BILDE_NØKKEL){
   const liste = fugler.map(f => f.latin).join('|');
   try {   // spør bare Wikipedia på nytt én gang i uka
-    const h = JSON.parse(localStorage.getItem(BILDE_NØKKEL));
+    const h = JSON.parse(localStorage.getItem(nøkkel));
     if (h && h.liste === liste && Date.now() - h.tid < 7 * 864e5) return h.bilder;
   } catch(e){}
   const q = await wikiSpør('en.wikipedia.org', {titles: liste, redirects: '1', prop: 'pageimages', piprop: 'name', pilimit: '50'});
@@ -367,7 +397,7 @@ async function hentBilder(fugler){
       fotograf: renTekst(v('Artist')).slice(0, 90), lisens: renTekst(v('LicenseShortName')), lisensside: httpsLenke(v('LicenseUrl'))};
     if (b && b.liten && b.side && b.fotograf && b.lisens) bilder[navn] = b;
   }
-  if (Object.keys(bilder).length) try { localStorage.setItem(BILDE_NØKKEL, JSON.stringify({liste, tid: Date.now(), bilder})); } catch(e){}
+  if (Object.keys(bilder).length) try { localStorage.setItem(nøkkel, JSON.stringify({liste, tid: Date.now(), bilder})); } catch(e){}
   return bilder;
 }
 function kreditt(b){   // «Foto: Navn, CC BY-SA 4.0», med lenker til bildet og lisensen
@@ -391,15 +421,47 @@ async function visDagensBilde(fugl){
   } else img.classList.add('skjult');
 }
 function visBilder(bilder){
-  fuglebilder = bilder;
-  for (const r of settRader){
-    const b = bilder[r.navn]; if (!b) continue;
-    r.huk.querySelector('.boks').after(foto(b));
-    const li = document.createElement('li');
-    li.append(r.navn + ': ', kreditt(b)); $('bildeliste').append(li);
-    vis('bildekreditt');
-  }
+  Object.assign(fuglebilder, bilder);
+  tegnBilder();
   if (dok) visSett();
+}
+function tegnBilder(){
+  const med = settRader.filter(r => fuglebilder[r.navn]);
+  for (const r of med) if (!r.harFoto){ r.harFoto = true; r.huk.querySelector('.boks').after(foto(fuglebilder[r.navn])); }
+  $('bildeliste').replaceChildren(...med.map(r => {
+    const li = document.createElement('li'); li.append(r.navn + ': ', kreditt(fuglebilder[r.navn])); return li;
+  }));
+  $('bildekreditt').classList.toggle('skjult', !med.length);
+}
+
+// ---------- Egne fugler: det latinske navnet slås opp, så de også kan få bilde og lyd ----------
+const LATIN_NØKKEL = 'naturapp-latin';
+const latinLovet = {};
+function finnLatin(navn){   // gir '' hvis Wikipedia ikke kjenner fuglen
+  return latinLovet[navn] || (latinLovet[navn] = (async () => {
+    const les = () => { try { return JSON.parse(localStorage.getItem(LATIN_NØKKEL)) || {}; } catch(e){ return {}; } };
+    const lagret = les();
+    if (Object.hasOwn(lagret, navn)) return lagret[navn];
+    const q = await wikiSpør('no.wikipedia.org', {titles: navn + ' (fugl)|' + navn, redirects: '1', prop: 'pageprops', ppprop: 'wikibase_item|disambiguation'});
+    const sider = (q.pages || []).filter(s => s.pageprops && s.pageprops.wikibase_item && !('disambiguation' in s.pageprops))
+      .sort((a, b) => b.title.endsWith('(fugl)') - a.title.endsWith('(fugl)'));
+    for (const side of sider){
+      const d = await wikiHent('www.wikidata.org', {action: 'wbgetclaims', entity: side.pageprops.wikibase_item, property: 'P225'});
+      const p = ((d.claims || {}).P225 || [])[0], latin = p && p.mainsnak && p.mainsnak.datavalue && p.mainsnak.datavalue.value;
+      if (typeof latin !== 'string' || !/^[A-Z][a-z]+( [a-z-]+){0,2}$/.test(latin)) continue;
+      try { localStorage.setItem(LATIN_NØKKEL, JSON.stringify({...les(), [navn]: latin})); } catch(e){}
+      return latin;
+    }
+    return '';
+  })().catch(() => { delete latinLovet[navn]; return ''; }));
+}
+let egneHentet = '';
+async function hentEgneBilder(navn){
+  const nøkkel = navn.join('|');
+  if (!navn.length || nøkkel === egneHentet) return;
+  egneHentet = nøkkel;
+  const fugler = (await Promise.all(navn.slice(0, 40).map(async n => ({navn: n, latin: await finnLatin(n)})))).filter(f => f.latin);
+  if (fugler.length) visBilder(await hentBilder(fugler, BILDE_NØKKEL + '-egne').catch(() => ({})));
 }
 
 // ---------- Fuglelyder fra Wikimedia Commons, ellers en lenke til xeno-canto ----------
@@ -602,7 +664,7 @@ const FASTE = ['Farmor', 'Farfar'];
 let HVOR = ['I hagen', 'På fuglebrettet', 'I skogen', 'Ved fjorden', 'Et annet sted'];
 const FUNN_VIST = 5;
 let åpent = null, visAlleFunn = false, tegnetHistorikk = null, fuglebilder = {};
-let settData = {}, settRader = [], visAlle = false, fs = null, dok = null, stoppLytting = null, ventetimer = null;
+let settData = {}, faste = [], egne = [], settRader = [], tegnetDag = '', visAlle = false, fs = null, dok = null, stoppLytting = null, ventetimer = null;
 
 const iÅr = () => String(new Date().getFullYear());
 const dagStr = (dagerSiden = 0) => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - dagerSiden); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
@@ -667,6 +729,11 @@ const ekstraPersoner = () => {
   const p = settData.personer;
   return p && typeof p === 'object' ? Object.keys(p).filter(n => Number.isFinite(p[n]) && !FASTE.includes(n)).sort((a, b) => p[a] - p[b]) : [];
 };
+// Egne fugler ligger i sett.fugler: {navn: tidspunkt de ble lagt til}. Funnene ligger for seg og blir stående om fuglen tas ut av lista.
+const egneFugler = () => {
+  const f = settData.fugler;
+  return f && typeof f === 'object' ? Object.keys(f).filter(n => Number.isFinite(f[n]) && !faste.some(r => r.navn === n)).sort((a, b) => f[a] - f[b]) : [];
+};
 const allePersoner = () => [...FASTE, ...ekstraPersoner()];
 const rensKode = t => t.normalize('NFC').trim().toLowerCase().replace(/[\s\-–—]+/g, '-');
 
@@ -684,6 +751,8 @@ function visKodeskjema(feil){
 }
 
 function visSett(){
+  tegnetDag = dagStr(0);
+  oppdaterEgne();
   const år = iÅr(), alle = lesFunn(), iår = alle.filter(f => f.år === år);
   const perFugl = {}, perPerson = {};
   for (const f of iår){
@@ -699,17 +768,17 @@ function visSett(){
   $('settpersoner').classList.toggle('skjult', !Object.keys(perPerson).length);
 
   settRader.forEach((r, i) => {
-    const f = perFugl[r.navn], erÅpen = !!åpent && åpent.li === r.li;
-    r.li.classList.toggle('valgt', !!f);
+    const f = (perFugl[r.navn] || []).filter(x => x.dato === tegnetDag), erÅpen = !!åpent && åpent.li === r.li;   // haken gjelder bare i dag
+    r.li.classList.toggle('valgt', !!f.length);
     r.li.classList.toggle('åpen', erÅpen);
-    r.li.classList.toggle('skjult', !visAlle && i >= FØRST_VIST && !erÅpen);
+    r.li.classList.toggle('skjult', !visAlle && i >= FØRST_VIST && !r.egen && !f.length && !erÅpen);
     r.huk.setAttribute('aria-expanded', erÅpen);
-    r.sett.textContent = f ? ', sett' : ', ikke sett';
-    r.info.textContent = f ? f.length + ' funn' + (f[0].dato ? ' · sist ' + datoTekst(f[0]) : '') : '';
-    r.info.classList.toggle('skjult', !f);
+    r.sett.textContent = f.length ? ', sett i dag' : ', ikke sett i dag';
+    r.info.textContent = !f.length ? '' : f.length > 1 ? f.length + ' funn i dag' : [f[0].antall + ' stk. i dag', og(f[0].hvem)].filter(Boolean).join(' · ');
+    r.info.classList.toggle('skjult', !f.length);
   });
   $('settflere').textContent = visAlle ? 'Vis færre' : 'Vis alle ' + settRader.length + ' fuglene';
-  $('settflere').classList.toggle('skjult', settRader.length <= FØRST_VIST);
+  $('settflere').classList.toggle('skjult', faste.length <= FØRST_VIST);
 
   const ifjor = new Set(alle.filter(f => f.år === String(år - 1)).map(f => f.fugl)).size;
   $('settifjor').textContent = 'I ' + (år - 1) + ' så dere ' + ifjor + (ifjor === 1 ? ' fugleart.' : ' ulike fuglearter.');
@@ -777,10 +846,20 @@ function lagSkjema(fugl, funn, ferdig){
   let sist = null; try { sist = localStorage.getItem(HVEM_NØKKEL); } catch(e){}
   const v = {
     antall: funn ? funn.antall : 1, dato: funn ? funn.dato || dagStr(0) : dagStr(0),
-    hvem: new Set(funn ? funn.hvem : allePersoner().includes(sist) ? [sist] : []), hvor: new Set(funn ? funn.hvor : []), bilder: funn ? funn.bilder.map(id => ({id})) : []
+    hvem: new Set(funn ? funn.hvem : allePersoner().includes(sist) ? [sist] : []), hvor: new Set(funn ? funn.hvor : []), bilder: funn ? funn.bilder.map(id => ({id, stort: true})) : []
   };
   const el = lag('div', 'detaljer');
   const gruppe = (spørsmål, ...innhold) => { const g = lag('fieldset'); g.append(lag('legend', '', spørsmål), ...innhold); return g; };
+
+  // Når og Hvor er én linje hver, med svaret synlig, og brettes ut ved trykk
+  const fold = (spørsmål, svar, ...innhold) => {
+    const linje = knapp('linje', '', () => vis(boks.classList.contains('skjult'))), verdi = lag('span', 'verdi'), boks = lag('div', 'skjult');
+    linje.append(lag('span', '', spørsmål + ' '), verdi); linje.insertAdjacentHTML('beforeend', PIL); boks.append(...innhold);
+    boks.setAttribute('role', 'group'); boks.setAttribute('aria-label', spørsmål);
+    const vis = på => { boks.classList.toggle('skjult', !på); linje.classList.toggle('utbrettet', på); linje.setAttribute('aria-expanded', på); };
+    const el = lag('div', 'fold'); el.append(linje, boks); vis(false);
+    return {el, vis, oppdater: () => { verdi.textContent = svar(); }};
+  };
 
   const antall = lag('div', 'antall'), tall = lag('b');
   const settTall = n => { v.antall = Math.max(1, Math.min(999, n)); tall.textContent = v.antall; færre.disabled = v.antall < 2; };
@@ -788,8 +867,8 @@ function lagSkjema(fugl, funn, ferdig){
   færre.setAttribute('aria-label', 'Én færre'); flere.setAttribute('aria-label', 'Én til'); tall.setAttribute('aria-live', 'polite');
   antall.append(lag('span', '', 'Hvor mange?'), færre, tall, flere); settTall(v.antall);
 
-  const bryter = (mengde, verdi) => {
-    const b = knapp('', verdi, () => { mengde.has(verdi) ? mengde.delete(verdi) : mengde.add(verdi); b.setAttribute('aria-pressed', mengde.has(verdi)); });
+  const bryter = (mengde, verdi, etter) => {
+    const b = knapp('', verdi, () => { mengde.has(verdi) ? mengde.delete(verdi) : mengde.add(verdi); b.setAttribute('aria-pressed', mengde.has(verdi)); if (etter) etter(); });
     b.setAttribute('aria-pressed', mengde.has(verdi));
     return b;
   };
@@ -800,11 +879,12 @@ function lagSkjema(fugl, funn, ferdig){
   let annen = v.dato !== dagStr(0) && v.dato !== dagStr(1);
   const visNår = () => {
     iDag.setAttribute('aria-pressed', !annen && v.dato === dagStr(0)); iGår.setAttribute('aria-pressed', !annen && v.dato === dagStr(1));
-    annenDag.setAttribute('aria-pressed', annen); dato.classList.toggle('skjult', !annen); dato.value = v.dato;
+    annenDag.setAttribute('aria-pressed', annen); dato.classList.toggle('skjult', !annen); dato.value = v.dato; når.oppdater();
   };
-  const iDag = knapp('', 'I dag', () => { annen = false; v.dato = dagStr(0); visNår(); }), iGår = knapp('', 'I går', () => { annen = false; v.dato = dagStr(1); visNår(); });
+  const når = fold('Når?', () => stor(datoTekst({dato: v.dato, år: v.dato.slice(0, 4)})), nårRekke, dato);
+  const iDag = knapp('', 'I dag', () => { annen = false; v.dato = dagStr(0); visNår(); når.vis(false); }), iGår = knapp('', 'I går', () => { annen = false; v.dato = dagStr(1); visNår(); når.vis(false); });
   const annenDag = knapp('', 'En annen dag', () => { annen = true; visNår(); });
-  dato.onchange = () => { if (/^20\d\d-\d\d-\d\d$/.test(dato.value) && dato.value <= dagStr(0)) v.dato = dato.value; else dato.value = v.dato; };
+  dato.onchange = () => { if (/^20\d\d-\d\d-\d\d$/.test(dato.value) && dato.value <= dagStr(0)) v.dato = dato.value; else dato.value = v.dato; når.oppdater(); };
   nårRekke.append(iDag, iGår, annenDag); visNår();
 
   // Hvem
@@ -813,8 +893,8 @@ function lagSkjema(fugl, funn, ferdig){
   const leggTil = lag('button', '', 'Legg til'); leggTil.type = 'submit';
   rad.append(felt, leggTil); skjema.append(rad, egne);
   const visPersonskjema = på => { skjema.classList.toggle('skjult', !på); ny.setAttribute('aria-expanded', på); };
-  const ny = knapp('ny', '+ Ny person', () => { const på = skjema.classList.contains('skjult'); visPersonskjema(på); if (på) felt.focus(); });
-  ny.setAttribute('aria-expanded', 'false');
+  const ny = knapp('ny', '+ Ny', () => { const på = skjema.classList.contains('skjult'); visPersonskjema(på); if (på) felt.focus(); });
+  ny.setAttribute('aria-expanded', 'false'); ny.setAttribute('aria-label', '+ Ny person');
   let bygd = null;
   const oppdaterPersoner = tving => {
     const personer = [...new Set([...allePersoner(), ...v.hvem])], nøkkel = JSON.stringify([personer, ekstraPersoner()]);
@@ -835,7 +915,8 @@ function lagSkjema(fugl, funn, ferdig){
   oppdaterPersoner();
 
   const hvorRekke = lag('div', 'valg');
-  hvorRekke.append(...rekkefølge([...new Set([...HVOR, ...v.hvor])], HVOR).map(s => bryter(v.hvor, s)));
+  const hvor = fold('Hvor?', () => rekkefølge([...v.hvor], HVOR).join(', ') || 'Velg sted', hvorRekke);
+  hvorRekke.append(...rekkefølge([...new Set([...HVOR, ...v.hvor])], HVOR).map(s => bryter(v.hvor, s, hvor.oppdater))); hvor.oppdater();
 
   const lagre = () => {
     const id = funn && funn.dato ? funn.id : nyId();
@@ -861,9 +942,11 @@ function lagSkjema(fugl, funn, ferdig){
   const leggVed = knapp('bildeknapp', '', () => velger.click());
   const visBildene = () => {
     bildeliste.replaceChildren(...v.bilder.map(b => {
-      const boks = lag('div'), img = lag('img'); img.alt = 'Eget bilde av ' + fugl.toLowerCase();
-      if (b.vis) img.src = b.vis; else egetBilde(b.id).then(a => { img.src = a; }, () => img.replaceWith(lag('p', 'tips', 'Bildet kan ikke vises akkurat nå.')));
-      boks.append(img, knapp('fjernperson', 'Fjern bildet', () => { v.bilder = v.bilder.filter(x => x !== b); visBildene(); }));
+      const boks = lag('div', b.stort ? 'stort' : ''), img = lag('img'); img.alt = 'Eget bilde av ' + fugl.toLowerCase();
+      const forstørr = knapp('forstørr', '', () => { b.stort = !b.stort; boks.classList.toggle('stort', b.stort); merk(); });
+      const merk = () => forstørr.setAttribute('aria-label', b.stort ? 'Vis bildet mindre' : 'Vis bildet større'); merk();
+      if (b.vis) img.src = b.vis; else egetBilde(b.id).then(a => { img.src = a; }, () => forstørr.replaceWith(lag('p', 'tips', 'Bildet kan ikke vises akkurat nå.')));
+      forstørr.append(img); boks.append(forstørr, knapp('fjernperson', 'Fjern bildet', () => { v.bilder = v.bilder.filter(x => x !== b); visBildene(); }));
       return boks;
     }));
     leggVed.textContent = v.bilder.length ? 'Legg til et bilde til' : 'Legg til bilde';
@@ -889,32 +972,85 @@ function lagSkjema(fugl, funn, ferdig){
         lukkSkjema(); skriv(new fs.FieldPath(...funn.sti), fs.deleteField()); slettBilder(funn.bilder); visSett();
       })
     : knapp('fjern', 'Avbryt', () => { lukkSkjema(); visSett(); if (ferdig) ferdig(); });
+  const bildedel = lag('div', 'bildedel'); bildedel.append(bildeliste, leggVed, velger, bildefeil);
   const nederst = lag('div', 'nederst'); nederst.append(venstre, lagreknapp);
-  el.append(antall, gruppe('Når?', nårRekke, dato), gruppe('Hvem så den?', hvemRekke, skjema), gruppe('Hvor?', hvorRekke), gruppe('Bilde', bildeliste, leggVed, velger, bildefeil), nederst);
+  el.append(antall, gruppe('Hvem så den?', hvemRekke, skjema), når.el, hvor.el, bildedel, nederst);
   return {el, oppdaterPersoner};
+}
+
+function tidligereTekst(navn){
+  const f = lesFunn().filter(x => x.fugl === navn && x.år === iÅr());
+  return f.length ? 'Skrevet opp ' + (f.length === 1 ? 'én gang' : f.length + ' ganger') + ' i år' + (f[0].dato ? ', sist ' + datoTekst(f[0]) : '') + '.' : '';
+}
+
+function lagRad(f, egen){
+  const li = lag('li'), huk = knapp('huk', '', () => { if (åpent && åpent.li === li){ lukkSkjema(); visSett(); } else åpneRad(rad); });
+  huk.innerHTML = '<span class="boks" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>' + PIL;
+  const navn = lag('span', 'navn'), øverst = lag('span', '', f.navn), sett = lag('span', 'usynlig'), info = lag('span', 'kort-info');
+  øverst.append(sett); navn.append(øverst, info); huk.querySelector('.pil').before(navn);
+  li.append(huk);
+  const rad = {navn: f.navn, fugl: f, egen, li, huk, sett, info};
+  return rad;
+}
+
+function åpneRad(rad){
+  const {li, huk, fugl} = rad;
+  lukkSkjema();
+  åpent = lagSkjema(fugl.navn, null, () => { huk.focus({preventScroll: true}); li.scrollIntoView({block: 'nearest'}); });
+  åpent.li = li;
+  const lyd = lag('div'), tidligere = tidligereTekst(fugl.navn);
+  if (fugl.latin) lyd.append(lydboks(fugl)); else finnLatin(fugl.navn).then(latin => { if (latin && lyd.isConnected) lyd.append(lydboks({navn: fugl.navn, latin})); });
+  åpent.el.prepend(lyd, ...(tidligere ? [lag('p', 'tips', tidligere)] : []));
+  if (rad.egen){
+    let sikker = false;
+    const fjern = knapp('fjernperson', 'Ta ' + fugl.navn.toLowerCase() + ' ut av lista', () => {
+      if (!sikker){ sikker = true; fjern.textContent = 'Trykk en gang til for å ta den ut. Funnene blir stående.'; return; }
+      lukkSkjema(); skriv(new fs.FieldPath('sett', 'fugler', fugl.navn), fs.deleteField()); visSett();
+    });
+    åpent.el.append(fjern);
+  }
+  li.append(åpent.el);
+  visSett();
+  li.scrollIntoView({block: 'nearest'});
 }
 
 function lagRader(fugler){
   const mnd = new Date().getMonth() + 1;
   const nå = f => (f.mnd || []).includes(mnd) ? 0 : 1;   // fugler som er her nå, kommer først
-  settRader = [...fugler].sort((a, b) => nå(a) - nå(b)).map(f => {
-    const li = lag('li'), huk = knapp('huk', '', () => {
-      const varÅpen = åpent && åpent.li === li;
-      lukkSkjema();
-      if (!varÅpen){
-        åpent = lagSkjema(f.navn, null, () => { huk.focus({preventScroll: true}); li.scrollIntoView({block: 'nearest'}); });
-        åpent.li = li; åpent.el.prepend(lydboks(f)); li.append(åpent.el);
-      }
-      visSett();
-      if (!varÅpen) li.scrollIntoView({block: 'nearest'});
-    });
-    huk.innerHTML = '<span class="boks" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>' + PIL;
-    const navn = lag('span', 'navn'), øverst = lag('span', '', f.navn), sett = lag('span', 'usynlig'), info = lag('span', 'kort-info');
-    øverst.append(sett); navn.append(øverst, info); huk.querySelector('.pil').before(navn);
-    li.append(huk); $('settliste').append(li);
-    return {navn: f.navn, li, huk, sett, info};
-  });
+  faste = [...fugler].sort((a, b) => nå(a) - nå(b)).map(f => lagRad(f, false));
+  settRader = [...faste];
+  $('settliste').append(...faste.map(r => r.li));
   bilderLovet.then(visBilder);
+}
+
+function oppdaterEgne(){   // egne fugler står rett etter de faste som alltid vises
+  const navn = egneFugler();
+  if (navn.join('|') === egne.map(r => r.navn).join('|')) return;
+  for (const r of egne) if (!navn.includes(r.navn)){ if (åpent && åpent.li === r.li) lukkSkjema(); r.li.remove(); }
+  egne = navn.map(n => egne.find(r => r.navn === n) || lagRad({navn: n}, true));
+  const etter = faste[FØRST_VIST] ? faste[FØRST_VIST].li : null;
+  for (const r of egne) if (!r.li.isConnected) $('settliste').insertBefore(r.li, etter);
+  settRader = [...faste, ...egne];
+  tegnBilder();
+  hentEgneBilder(navn);
+}
+
+function leggTilFugl(){
+  const navn = stor($('nyfuglnavn').value.replace(/[\s_|]+/g, ' ').trim().slice(0, 30));
+  if (!navn) return;
+  let rad = settRader.find(r => r.navn.toLowerCase() === navn.toLowerCase());
+  if (!rad){
+    settData.fugler = {...settData.fugler, [navn]: Date.now()};
+    skriv(new fs.FieldPath('sett', 'fugler', navn), settData.fugler[navn]);
+    oppdaterEgne();
+    rad = egne.find(r => r.navn === navn);
+  }
+  visNyFugl(false);
+  åpneRad(rad); rad.huk.focus({preventScroll: true});
+}
+function visNyFugl(på){
+  $('nyfuglskjema').classList.toggle('skjult', !på); $('nyfugl').classList.toggle('skjult', på); $('nyfuglnavn').value = '';
+  if (på) $('nyfuglnavn').focus();
 }
 
 function åpneListe(db, kode){
@@ -959,6 +1095,9 @@ async function startSett(){
   } catch(e){ return; }   // resten av siden virker som før
 
   $('settflere').onclick = () => { visAlle = !visAlle; visSett(); };
+  $('nyfugl').onclick = () => visNyFugl(true);
+  $('nyfuglavbryt').onclick = () => { visNyFugl(false); $('nyfugl').focus(); };
+  $('nyfuglskjema').onsubmit = e => { e.preventDefault(); leggTilFugl(); };
   $('funnflere').onclick = () => { visAlleFunn = !visAlleFunn; visSett(); };
   $('byttkode').onclick = () => { lukkSkjema(); $('kode').value = ''; visKodeskjema(); $('kode').focus(); };
   $('kodeskjema').onsubmit = e => {
@@ -978,6 +1117,11 @@ startSett();
 
 last();
 setInterval(last, 30 * 60 * 1000);
+// Står siden åpen over midnatt, skal datoen og hakene bli nye
+let sisteDag = dagStr(0);
+const nyDag = () => { if (dagStr(0) === sisteDag) return; sisteDag = dagStr(0); last(); if (dok) visSett(); };
+setInterval(nyDag, 60 * 1000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) nyDag(); });
 </script>
 </body>
 </html>
