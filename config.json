@@ -5,8 +5,8 @@
   "radius_km": 30,
   "hilsen": "Hei farfar og farmor! Dåkk e RÅ. Glad i dåkk",
   "nedtelling": {
-    "tekst": "te vi kjæm på besøk",
-    "dato": "2027-01-02"
+    "tekst": "daga te 2027",
+    "dato": "2027-01-01"
   },
   "nyheter_rss": "https://www.nrk.no/trondelag/toppsaker.rss",
   "kontakt_for_met": "github.com/CBSimpire/naturapp"
