@@ -173,7 +173,7 @@ ul.funn li:last-child{border-bottom:1px solid var(--blekk)}
 .sett .huk{padding:10px 0;gap:14px;font-size:21px}
 .sett .huk .navn{flex:1}
 .sett .huk .foto{order:2}
-.sett .huk .pil{order:1}
+.sett .huk .pil{order:3}
 .sett .foto{width:78px;height:64px;border-radius:0}
 .sett .boks,.sett .valgt .boks{width:36px;height:36px;border:2px solid var(--blekk);border-radius:0;background:#fff}
 .sett .boks svg{stroke:#B3202A}
@@ -234,6 +234,11 @@ ul.funn li:last-child{border-bottom:1px solid var(--blekk)}
 .sett .egnebilder>div:not(.stort) img{width:96px;height:72px;object-fit:cover}
 .sett .nyfugl{display:flex;flex-direction:column;gap:12px}
 #historikk{margin-top:20px}
+.sett #funnliste{grid-template-columns:minmax(0,1fr);border-top:0}
+.sett #funnliste>.dagtittel{min-height:0;padding:16px 0 8px;border-bottom:2px solid var(--blekk);font-size:18px;font-weight:700;color:#B3202A}
+.sett #funnliste>.dagtittel:first-child{padding-top:4px}
+.sett #funnliste>.under{min-height:60px;padding-left:24px}
+.sett .under .huk{min-height:58px;font-size:19px}
 #historikk h3{font-family:var(--tittel);font-size:25px;font-weight:600}
 .sett .bytt,.sett details{font-size:17px}
 @media(max-width:380px){.sett .huk{font-size:19px;gap:10px}#funn li{grid-template-columns:92px 1fr}}
@@ -660,7 +665,7 @@ const FASTE = ['Farmor', 'Farfar'];
 // Stedene kan byttes ut ved å legge "hvor" i config.json
 let HVOR = ['I hagen', 'På fuglebrettet', 'I skogen', 'Ved fjorden', 'Et annet sted'];
 const FUNN_VIST = 5;
-let åpent = null, visAlleFunn = false, tegnetHistorikk = null, fuglebilder = {};
+let åpent = null, visAlleFunn = false, tegnetHistorikk = null, utbrettet = null, fuglebilder = {};
 let settData = {}, faste = [], egne = [], settRader = [], tegnetDag = '', visAlle = false, fs = null, dok = null, stoppLytting = null, ventetimer = null;
 
 const iÅr = () => String(new Date().getFullYear());
@@ -787,38 +792,63 @@ function visSett(){
 
 function visHistorikk(alle){
   if (åpent && åpent.funnId && !alle.some(f => f.id === åpent.funnId)) lukkSkjema();   // fjernet fra en annen mobil
-  const vist = alle.filter((f, i) => visAlleFunn || i < FUNN_VIST || (åpent && åpent.funnId === f.id));
-  const nøkkel = JSON.stringify([vist, alle.length, dagStr(0), Object.keys(fuglebilder).length, åpent && åpent.funnId, visAlleFunn]);
+  // Samme fugl flere ganger på én dag blir én rad, som kan brettes ut
+  const grupper = new Map();
+  for (const f of alle){
+    const g = f.dato || f.år;
+    grupper.set(g + '/' + f.fugl, [...(grupper.get(g + '/' + f.fugl) || []), f]);
+  }
+  const erMed = funn => !!åpent && funn.some(f => f.id === åpent.funnId);
+  const vist = [...grupper].filter(([, funn], i) => visAlleFunn || i < FUNN_VIST || erMed(funn));
+  const nøkkel = JSON.stringify([vist, alle.length, dagStr(0), Object.keys(fuglebilder).length, åpent && åpent.funnId, visAlleFunn, utbrettet]);
   $('historikk').classList.toggle('skjult', !alle.length);
   if (nøkkel === tegnetHistorikk) return;
   tegnetHistorikk = nøkkel;
   const fokus = document.activeElement, iSkjema = !!åpent && !!åpent.funnId && åpent.el.contains(fokus);
-  $('funnliste').replaceChildren(...vist.map(f => {
-    const li = lag('li'), erÅpen = !!åpent && åpent.funnId === f.id;
-    const topp = knapp('huk', '', () => {
-      if (åpent && åpent.funnId === f.id){ lukkSkjema(); visSett(); return; }
-      lukkSkjema();
-      åpent = lagSkjema(f.fugl, f); åpent.funnId = f.id;
-      visSett();
-      finnFunnrad(f.id).scrollIntoView({block: 'nearest'});
-    });
-    topp.dataset.funn = f.id; topp.setAttribute('aria-expanded', erÅpen);
-    if (f.bilder.length){
-      const img = lag('img', 'foto'); img.alt = 'Eget bilde'; topp.append(img);
-      egetBilde(f.bilder[0]).then(a => { img.src = a; }, () => img.remove());
-    } else if (fuglebilder[f.fugl]) topp.append(foto(fuglebilder[f.fugl]));
-    const navn = lag('span', 'navn');
-    navn.append(lag('span', '', f.fugl + ' · ' + f.antall + ' stk.'), lag('span', 'kort-info', [stor(datoTekst(f)), og(f.hvem), f.hvor.join(', ')].filter(Boolean).join(' · ')));
-    topp.append(navn); topp.insertAdjacentHTML('beforeend', PIL);
-    li.classList.toggle('åpen', erÅpen); li.append(topp);
-    if (erÅpen){ li.append(åpent.el); åpent.li = li; }
-    return li;
-  }));
+  const rader = []; let dag = null;
+  for (const [gruppe, funn] of vist){
+    const tittel = stor(datoTekst(funn[0]));
+    if (tittel !== dag){ dag = tittel; rader.push(lag('li', 'dagtittel', tittel)); }
+    if (funn.length === 1){ rader.push(funnrad(funn[0], funn[0].fugl + ' · ' + funn[0].antall + ' stk.', true)); continue; }
+    const åpen = utbrettet === gruppe || erMed(funn), alleAv = felt => [...new Set(funn.flatMap(f => f[felt]))];
+    rader.push(historikkrad(funn, funn[0].fugl + ' · ' + funn.length + ' funn', rekkefølge(alleAv('hvem'), allePersoner()), rekkefølge(alleAv('hvor'), HVOR), alleAv('bilder')[0], true, åpen, () => {
+      if (erMed(funn)) lukkSkjema();
+      utbrettet = åpen ? null : gruppe; visSett();
+      finnFunnrad(funn[0].id).querySelector('.huk').focus({preventScroll: true});
+    }));
+    if (åpen) for (const f of funn){ const li = funnrad(f, f.antall + ' stk.', false); li.classList.add('under'); rader.push(li); }
+  }
+  $('funnliste').replaceChildren(...rader);
   if (iSkjema) fokus.focus({preventScroll: true});
   $('funnflere').textContent = visAlleFunn ? 'Vis bare de siste' : 'Vis alle ' + alle.length + ' funn';
-  $('funnflere').classList.toggle('skjult', alle.length <= FUNN_VIST);
+  $('funnflere').classList.toggle('skjult', grupper.size <= FUNN_VIST);
 }
-const finnFunnrad = id => [...$('funnliste').children].find(li => li.querySelector('.huk').dataset.funn === id) || $('historikk');
+function funnrad(f, tittel, medFuglebilde){
+  const erÅpen = !!åpent && åpent.funnId === f.id;
+  const li = historikkrad([f], tittel, f.hvem, f.hvor, f.bilder[0], medFuglebilde, erÅpen, () => {
+    if (åpent && åpent.funnId === f.id){ lukkSkjema(); visSett(); return; }
+    lukkSkjema();
+    åpent = lagSkjema(f.fugl, f); åpent.funnId = f.id;
+    visSett();
+    finnFunnrad(f.id).scrollIntoView({block: 'nearest'});
+  });
+  if (erÅpen){ li.append(åpent.el); åpent.li = li; }
+  return li;
+}
+function historikkrad(funn, tittel, hvem, hvor, eget, medFuglebilde, erÅpen, trykk){
+  const li = lag('li', erÅpen ? 'åpen' : ''), topp = knapp('huk', '', trykk), navn = lag('span', 'navn'), info = [og(hvem), hvor.join(', ')].filter(Boolean).join(' · ');
+  li.funn = funn.map(f => f.id); topp.setAttribute('aria-expanded', erÅpen);
+  navn.append(lag('span', '', tittel)); if (info) navn.append(lag('span', 'kort-info', info));
+  topp.append(navn);
+  const fuglebilde = medFuglebilde && fuglebilder[funn[0].fugl];
+  if (eget){
+    const img = lag('img', 'foto'); img.alt = 'Eget bilde'; topp.append(img);
+    egetBilde(eget).then(a => { img.src = a; }, () => img.remove());
+  } else if (fuglebilde) topp.append(foto(fuglebilde));
+  topp.insertAdjacentHTML('beforeend', PIL); li.append(topp);
+  return li;
+}
+const finnFunnrad = id => [...$('funnliste').children].filter(li => li.funn && li.funn.includes(id)).pop() || $('historikk');
 
 function skriv(...felt){
   if (!dok) return Promise.resolve();
