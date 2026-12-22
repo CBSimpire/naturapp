@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2E5A44">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Natur">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="ikon.png">
+<title>Natur og nytt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF1EC;--kort:#fff;--blekk:#1C2620;--dempet:#4A5750;--skog:#2E5A44;--oransje:#B4501F;--linje:#DDE3DE}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--blekk);font-family:'Atkinson Hyperlegible',system-ui,sans-serif;font-size:20px;line-height:1.4}
+main{max-width:1180px;margin:0 auto;padding:24px 20px 48px;display:flex;flex-direction:column;gap:16px}
+h1{margin:0;font-size:clamp(34px,5vw,48px);line-height:1.1}
+h2{margin:0;font-size:24px}
+p{margin:0}
+.topp{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px}
+.dempet{color:var(--dempet)}
+.pille{display:inline-flex;align-items:center;gap:10px;background:var(--kort);border-radius:40px;padding:10px 18px}
+.kort{background:var(--kort);border-radius:22px;padding:20px}
+.etikett{font-size:16px;font-weight:700;color:var(--oransje);letter-spacing:.06em;text-transform:uppercase}
+.rutenett{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:820px){.rutenett{grid-template-columns:1.1fr 1fr}main{padding:40px}}
+.rutenett>*{align-self:start}
+.kol{display:flex;flex-direction:column;gap:16px}
+.hilsen{background:#FBF3E6;border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.hilsen p.tekst{font-size:22px}
+.vaer{background:var(--skog);color:#fff;border-radius:22px;padding:20px;display:flex;align-items:center;gap:16px}
+.vaer .temp{font-size:48px;font-weight:700;line-height:1}
+.vaer .morgen{margin-left:auto;text-align:right;font-size:18px}
+.fugl{display:flex;flex-direction:column;gap:12px}
+.fugl .bilde{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;background:#E3EBE4}
+.fugl h3{margin:0;font-size:38px;line-height:1.1}
+.kreditt{font-size:14px;color:var(--dempet)}
+.kreditt a{color:var(--dempet)}
+button.stor{min-height:60px;border:none;border-radius:16px;background:var(--skog);color:#fff;font:inherit;font-size:22px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:12px;cursor:pointer}
+ul.funn{margin:0;padding:0;list-style:none}
+ul.funn li{display:flex;flex-direction:column;padding:10px 0;border-bottom:1px solid var(--linje)}
+ul.funn li:last-child{border-bottom:none}
+ul.funn b{font-size:21px}
+ul.funn span{font-size:18px;color:var(--dempet)}
+.nyheter{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:820px){.nyheter{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.nyheter a{background:var(--kort);border-radius:18px;padding:16px 20px;text-decoration:none;color:var(--blekk);display:flex;flex-direction:column;gap:6px;font-weight:700}
+.nyheter a small{font-size:15px;color:var(--oransje)}
+.skjult{display:none!important}
+footer{font-size:14px;color:var(--dempet);text-align:center}
+</style>
+</head>
+<body>
+<main>
+  <header class="topp">
+    <div>
+      <h1 id="hei">Hei!</h1>
+      <p class="dempet" id="dato"></p>
+    </div>
+    <div class="pille skjult" id="sol">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#B4501F" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <span id="soltekst"></span>
+    </div>
+  </header>
+
+  <section class="hilsen skjult" id="hilsenkort">
+    <p class="tekst" id="hilsen"></p>
+    <p class="dempet" id="nedtelling"></p>
+  </section>
+
+  <div class="rutenett">
+    <section class="kort fugl skjult" id="fuglkort">
+      <p class="etikett">Dagens fugl</p>
+      <img class="bilde skjult" id="fuglbilde" alt="">
+      <h3 id="fuglnavn"></h3>
+      <p id="fugltekst"></p>
+      <button class="stor skjult" id="lydknapp" type="button">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+        <span id="lydtekst">Hør sangen</span>
+      </button>
+      <p class="kreditt" id="fuglkreditt"></p>
+    </section>
+
+    <div class="kol">
+      <section class="vaer skjult" id="vaerkort">
+        <div>
+          <p class="temp" id="temp"></p>
+          <p id="vaertekst"></p>
+        </div>
+        <p class="morgen" id="morgen"></p>
+      </section>
+      <p class="dempet skjult" id="lys" style="padding:0 4px"></p>
+
+      <section class="kort skjult" id="funnkort">
+        <h2 id="funntittel">Sett i nærheten</h2>
+        <ul class="funn" id="funn"></ul>
+        <p class="kreditt">Fra Artsobservasjoner via GBIF</p>
+      </section>
+    </div>
+  </div>
+
+  <section class="skjult" id="nyhetskort" style="display:flex;flex-direction:column;gap:12px">
+    <h2>Nytt fra Trøndelag</h2>
+    <div class="nyheter" id="nyheter"></div>
+  </section>
+
+  <footer id="oppdatert"></footer>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const vis = id => $(id).classList.remove('skjult');
+const MND = ['jan.','feb.','mars','april','mai','juni','juli','aug.','sep.','okt.','nov.','des.'];
+
+function hilsen(){
+  const t = new Date().getHours();
+  const dag = new Date().toLocaleDateString('nb-NO',{weekday:'long'});
+  if (t < 10) return 'God morgen!';
+  if (t >= 18) return 'God kveld!';
+  return 'God ' + dag + '!';
+}
+
+function nårTekst(datoStr){
+  const d = new Date(datoStr + 'T12:00');
+  const idag = new Date(); idag.setHours(12,0,0,0);
+  const dager = Math.round((idag - d) / 864e5);
+  if (dager <= 0) return 'i dag';
+  if (dager === 1) return 'i går';
+  if (dager < 7) return d.toLocaleDateString('nb-NO',{weekday:'long'});
+  return d.getDate() + '. ' + MND[d.getMonth()];
+}
+
+async function last(){
+  let cfg = {}, d = {};
+  try { cfg = await (await fetch('config.json?' + Date.now())).json(); } catch(e){}
+  try { d = await (await fetch('data/idag.json?' + Date.now())).json(); } catch(e){}
+
+  $('hei').textContent = hilsen();
+  const idag = new Date();
+  $('dato').textContent = idag.toLocaleDateString('nb-NO',{weekday:'long',day:'numeric',month:'long'}).replace(/^./,c=>c.toUpperCase()) + (cfg.sted ? ' · ' + cfg.sted : '');
+
+  if (cfg.hilsen){ $('hilsen').textContent = cfg.hilsen; vis('hilsenkort'); }
+  if (cfg.nedtelling && cfg.nedtelling.dato){
+    const mål = new Date(cfg.nedtelling.dato + 'T12:00'); const nå = new Date(); nå.setHours(12,0,0,0);
+    const n = Math.round((mål - nå) / 864e5);
+    let t = '';
+    if (n > 1) t = n + ' dager ' + cfg.nedtelling.tekst;
+    else if (n === 1) t = 'I morgen! Bare én dag ' + cfg.nedtelling.tekst;
+    else if (n === 0) t = 'I dag er dagen!';
+    if (t){ $('nedtelling').textContent = t; vis('hilsenkort'); }
+  }
+
+  if (d.sol){
+    $('soltekst').innerHTML = '';
+    const s = $('soltekst');
+    s.append('Sola opp '); const b1=document.createElement('b'); b1.textContent=d.sol.opp; s.append(b1);
+    s.append(' · ned '); const b2=document.createElement('b'); b2.textContent=d.sol.ned; s.append(b2);
+    vis('sol');
+    const e = d.sol.endring_min;
+    if (e > 0.4) { $('lys').textContent = 'Lyset er på vei tilbake: ' + Math.round(e) + ' minutter mer dagslys enn i går.'; vis('lys'); }
+    else if (e > 0) { $('lys').textContent = 'Lyset har snudd! Dagene blir lengre igjen.'; vis('lys'); }
+  }
+
+  if (d.vaer){
+    $('temp').textContent = d.vaer.temp + '°';
+    $('vaertekst').textContent = d.vaer.tekst + (cfg.sted ? ' i ' + cfg.sted : '');
+    if (d.vaer.i_morgen_maks != null){
+      $('morgen').innerHTML = '';
+      $('morgen').append('I morgen'); $('morgen').append(document.createElement('br'));
+      const b=document.createElement('b'); b.style.fontSize='22px'; b.textContent=d.vaer.i_morgen_maks + '°';
+      $('morgen').append(b, ' ' + (d.vaer.i_morgen_tekst || '').toLowerCase());
+    }
+    vis('vaerkort');
+  }
+
+  if (d.fugl){
+    $('fuglnavn').textContent = d.fugl.navn;
+    $('fugltekst').textContent = d.fugl.tekst;
+    const kred = [];
+    if (d.fugl.bilde){ $('fuglbilde').src = d.fugl.bilde; $('fuglbilde').alt = 'Bilde av ' + d.fugl.navn; vis('fuglbilde'); kred.push('Bilde: Wikipedia'); }
+    if (d.fugl.lyd){
+      const lyd = new Audio(d.fugl.lyd);
+      $('lydknapp').onclick = () => {
+        if (lyd.paused){ lyd.play(); $('lydtekst').textContent = 'Stopp'; }
+        else { lyd.pause(); lyd.currentTime = 0; $('lydtekst').textContent = 'Hør sangen'; }
+      };
+      lyd.onended = () => $('lydtekst').textContent = 'Hør sangen';
+      vis('lydknapp'); kred.push('Lyd: ' + d.fugl.lyd_kilde);
+    }
+    $('fuglkreditt').textContent = kred.join(' · ');
+    vis('fuglkort');
+  }
+
+  if (d.funn && d.funn.length){
+    $('funntittel').textContent = 'Sett rundt ' + (cfg.sted || 'deg') + ' i det siste';
+    $('funn').innerHTML = '';
+    for (const f of d.funn){
+      const li = document.createElement('li');
+      const b = document.createElement('b'); b.textContent = f.navn;
+      const s = document.createElement('span'); s.textContent = [f.sted, nårTekst(f.dato)].filter(Boolean).join(' · ');
+      li.append(b, s); $('funn').append(li);
+    }
+    vis('funnkort');
+  }
+
+  if (d.nyheter && d.nyheter.length){
+    $('nyheter').innerHTML = '';
+    for (const n of d.nyheter){
+      const a = document.createElement('a'); a.href = n.lenke; a.target = '_blank'; a.rel = 'noopener';
+      const sm = document.createElement('small'); sm.textContent = 'NRK TRØNDELAG';
+      const t = document.createElement('span'); t.textContent = n.tittel;
+      a.append(sm, t); $('nyheter').append(a);
+    }
+    $('nyhetskort').classList.remove('skjult');
+  }
+
+  if (d.oppdatert){
+    const o = new Date(d.oppdatert);
+    $('oppdatert').textContent = 'Sist oppdatert ' + o.toLocaleTimeString('nb-NO',{hour:'2-digit',minute:'2-digit'}) + '. Vær fra Yr/MET.';
+  }
+}
+
+last();
+setInterval(last, 30 * 60 * 1000);
+</script>
+</body>
+</html>
