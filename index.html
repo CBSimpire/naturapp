@@ -48,6 +48,60 @@ ul.funn span{font-size:18px;color:var(--dempet)}
 @media(min-width:820px){.nyheter{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .nyheter a{background:var(--kort);border-radius:18px;padding:16px 20px;text-decoration:none;color:var(--blekk);display:flex;flex-direction:column;gap:6px;font-weight:700}
 .nyheter a small{font-size:15px;color:var(--oransje)}
+.sett{display:flex;flex-direction:column;gap:14px}
+.sett .sum{font-size:22px}
+.sett .sum b{font-size:40px;line-height:1;color:var(--skog)}
+.sett .tips{font-size:18px;color:var(--dempet)}
+.sett ul{margin:0;padding:0;list-style:none;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr))}
+.sett li{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;min-height:68px;border:2px solid var(--linje);border-radius:16px;padding-right:8px}
+.sett li.valgt{border-color:var(--skog);background:#F1F6F2}
+.sett button{font:inherit;cursor:pointer;touch-action:manipulation}
+.sett .huk{color:inherit;flex:1 1 auto;min-width:0;max-width:100%;min-height:64px;border:none;background:none;text-align:left;display:flex;align-items:center;gap:12px;padding:8px 4px 8px 12px;font-size:21px;font-weight:700}
+.sett .boks{flex:none;width:34px;height:34px;border:2px solid #6B7A72;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center}
+.sett .boks svg{visibility:hidden}
+.sett .valgt .boks{background:var(--skog);border-color:var(--skog)}
+.sett .valgt .boks svg{visibility:visible}
+.sett .navn{display:flex;flex-direction:column;gap:2px;min-width:0;white-space:normal}
+.sett .kort-info{font-size:17px;font-weight:400;color:var(--dempet);line-height:1.3}
+.sett .pil{flex:none;margin-left:auto;transition:transform .15s}
+.sett .åpen .pil{transform:rotate(180deg)}
+.sett .detaljer{width:100%;padding:4px 4px 14px 12px;display:flex;flex-direction:column;gap:16px}
+.sett .antall{display:flex;align-items:center;gap:4px}
+.sett .antall span{margin-right:auto;font-size:19px}
+.sett .antall b{min-width:44px;text-align:center;font-size:23px}
+.sett .antall button{width:52px;height:52px;border:2px solid var(--skog);border-radius:50%;background:#fff;color:var(--skog);font-size:28px;font-weight:700;line-height:1;padding:0}
+.sett .antall button:disabled{opacity:.35;cursor:default}
+.sett fieldset{border:none;margin:0;padding:0;min-width:0}
+.sett legend{padding:0;margin-bottom:8px;font-size:19px}
+.sett .valg{display:flex;flex-wrap:wrap;gap:10px}
+.sett .valg button{min-height:50px;border:2px solid var(--skog);border-radius:25px;background:#fff;color:var(--skog);font-size:18px;font-weight:700;padding:6px 18px}
+.sett .valg button[aria-pressed=true]{background:var(--skog);color:#fff}
+.sett .valg button[aria-pressed=true]::before{content:"✓ ";content:"✓ " / ""}
+.sett .valg button.ny{border-style:dashed}
+.sett .personskjema{margin-top:12px;display:flex;flex-direction:column;gap:10px}
+.sett .personskjema .rad{display:flex;gap:10px}
+.sett .personskjema .rad input{flex:1;min-width:0;min-height:54px;font-size:20px}
+.sett .personskjema .rad button{border:none;border-radius:16px;background:var(--skog);color:#fff;font-size:19px;font-weight:700;padding:6px 18px}
+.sett .fjernperson{display:block;min-height:44px;border:none;background:none;padding:0;font-size:18px;color:#96400F;text-decoration:underline}
+.sett .nederst{display:flex;gap:10px}
+.sett .nederst button{min-height:54px;border-radius:16px;font-size:19px;font-weight:700;border:2px solid var(--skog);padding:6px 16px}
+.sett .ferdig{flex:1;background:var(--skog);color:#fff}
+.sett .fjern{background:#fff;color:var(--skog)}
+.sett .foto{flex:none;width:68px;height:68px;object-fit:cover;border-radius:12px;background:#E3EBE4}
+.sett details{font-size:17px;color:var(--dempet)}
+.sett summary{min-height:44px;display:flex;align-items:center;text-decoration:underline;cursor:pointer}
+.sett details li{display:block;min-height:0;border:none;padding:0}
+.sett details a{color:var(--dempet)}
+.sett .antall b{min-width:44px;text-align:center;font-size:23px}
+.sett .antall button{width:52px;height:52px;border:2px solid var(--skog);border-radius:50%;background:#fff;color:var(--skog);font-size:28px;font-weight:700;line-height:1;padding:0}
+.sett .flere{min-height:56px;border:2px solid var(--skog);border-radius:16px;background:#fff;color:var(--skog);font-weight:700}
+.sett .stor{color:#fff;font-size:22px;font-weight:700}
+.sett #kodeskjema{display:flex;flex-direction:column;gap:12px}
+.sett input{font:inherit;font-size:22px;min-height:60px;width:100%;border:2px solid #6B7A72;border-radius:16px;padding:8px 16px;background:#fff;color:var(--blekk)}
+.sett .feil{color:#96400F;font-weight:700}
+.sett .bytt{align-self:flex-start;min-height:44px;border:none;background:none;padding:0;font-size:17px;color:var(--dempet);text-decoration:underline}
+@media(max-width:380px){.sett .huk{gap:8px;font-size:18px}.sett .foto{width:50px;height:50px}.sett .boks{width:30px;height:30px}.sett .pil{width:22px;height:22px}.sett .kort-info{font-size:16px}.sett .antall{flex-wrap:wrap}}
+.usynlig{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skjult{display:none!important}
 footer{font-size:14px;color:var(--dempet);text-align:center}
 </style>
@@ -81,6 +135,7 @@ footer{font-size:14px;color:var(--dempet);text-align:center}
         <span id="lydtekst">Hør sangen</span>
       </button>
       <p class="kreditt" id="fuglkreditt"></p>
+      <p class="kreditt" id="lydkreditt"></p>
     </section>
 
     <div class="kol">
@@ -100,6 +155,27 @@ footer{font-size:14px;color:var(--dempet);text-align:center}
       </section>
     </div>
   </div>
+
+  <section class="kort sett skjult" id="settkort">
+    <h2>Fugler dere har sett</h2>
+    <form id="kodeskjema" class="skjult">
+      <label for="kode">Skriv inn familiekoden. Det trengs bare første gang.</label>
+      <input id="kode" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
+      <button class="stor" id="kodeknapp" type="submit">Åpne lista</button>
+    </form>
+    <p class="feil skjult" id="settfeil" role="alert"></p>
+    <div class="sett skjult" id="settinnhold">
+      <p class="sum" id="settsum" aria-live="polite"></p>
+      <p class="tips skjult" id="settpersoner"></p>
+      <p class="tips">Trykk på en fugl når dere har sett den. Så kan dere velge hvor mange, hvem som så den og hvor.</p>
+      <ul id="settliste"></ul>
+      <button class="flere" id="settflere" type="button"></button>
+      <p class="tips skjult" id="settifjor"></p>
+      <p class="tips" id="settstatus" role="status"></p>
+      <details class="skjult" id="bildekreditt"><summary>Hvem har tatt bildene?</summary><ul id="bildeliste"></ul></details>
+      <button class="bytt" id="byttkode" type="button">Bytt familiekode</button>
+    </div>
+  </section>
 
   <section class="skjult" id="nyhetskort" style="display:flex;flex-direction:column;gap:12px">
     <h2>Nytt fra Trøndelag</h2>
@@ -130,6 +206,83 @@ function nårTekst(datoStr){
   if (dager === 1) return 'i går';
   if (dager < 7) return d.toLocaleDateString('nb-NO',{weekday:'long'});
   return d.getDate() + '. ' + MND[d.getMonth()];
+}
+
+// ---------- Fuglebilder fra Wikimedia Commons, med fotograf og lisens ----------
+// Et bilde brukes bare når både fotograf og lisens er kjent.
+const BILDE_NØKKEL = 'naturapp-bilder';
+const fuglerLovet = fetch('data/fugler.json').then(r => r.json());
+const bilderLovet = fuglerLovet.then(hentBilder).catch(() => ({}));
+fuglerLovet.catch(() => {});
+
+const wikiSpør = async (vert, felt) => {
+  const r = await fetch('https://' + vert + '/w/api.php?' + new URLSearchParams({action: 'query', format: 'json', formatversion: '2', origin: '*', ...felt}));
+  if (!r.ok) throw new Error(r.status);
+  return (await r.json()).query || {};
+};
+const renTekst = html => new DOMParser().parseFromString(html || '', 'text/html').body.textContent.replace(/\s+/g, ' ').trim();
+const httpsLenke = u => { u = String(u || '').replace(/^(http:)?\/\//, 'https://'); return u.startsWith('https://') ? u : ''; };
+
+async function hentBilder(fugler){
+  const liste = fugler.map(f => f.latin).join('|');
+  try {   // spør bare Wikipedia på nytt én gang i uka
+    const h = JSON.parse(localStorage.getItem(BILDE_NØKKEL));
+    if (h && h.liste === liste && Date.now() - h.tid < 7 * 864e5) return h.bilder;
+  } catch(e){}
+  const q = await wikiSpør('en.wikipedia.org', {titles: liste, redirects: '1', prop: 'pageimages', piprop: 'name', pilimit: '50'});
+  const videre = Object.fromEntries([...(q.normalized || []), ...(q.redirects || [])].map(x => [x.from, x.to]));
+  const filFor = {};
+  for (const f of fugler){
+    let t = f.latin;
+    for (let i = 0; i < 3 && videre[t]; i++) t = videre[t];
+    const side = (q.pages || []).find(s => s.title === t);
+    if (side && side.pageimage) filFor[f.navn] = 'File:' + side.pageimage.replace(/_/g, ' ');
+  }
+  if (!Object.keys(filFor).length) return {};
+  const c = await wikiSpør('commons.wikimedia.org', {titles: [...new Set(Object.values(filFor))].join('|'), prop: 'imageinfo',
+    iiprop: 'url|extmetadata', iiurlwidth: '250', iiextmetadatafilter: 'Artist|LicenseShortName|LicenseUrl'});
+  const bilder = {};
+  for (const [navn, fil] of Object.entries(filFor)){
+    const info = (((c.pages || []).find(s => s.title === fil) || {}).imageinfo || [])[0];
+    const m = (info && info.extmetadata) || {}, v = k => (m[k] || {}).value;
+    const b = info && {liten: httpsLenke(info.thumburl), side: httpsLenke(info.descriptionurl),
+      fotograf: renTekst(v('Artist')).slice(0, 90), lisens: renTekst(v('LicenseShortName')), lisensside: httpsLenke(v('LicenseUrl'))};
+    if (b && b.liten && b.side && b.fotograf && b.lisens) bilder[navn] = b;
+  }
+  if (Object.keys(bilder).length) try { localStorage.setItem(BILDE_NØKKEL, JSON.stringify({liste, tid: Date.now(), bilder})); } catch(e){}
+  return bilder;
+}
+function kreditt(b){   // «Foto: Navn, CC BY-SA 4.0», med lenker til bildet og lisensen
+  const ut = document.createDocumentFragment();
+  const lenke = (tekst, href) => {
+    if (!href) return tekst;
+    const a = document.createElement('a'); a.href = href; a.target = '_blank'; a.rel = 'noopener'; a.textContent = tekst; return a;
+  };
+  ut.append(lenke(b.fotograf, b.side), ', ', lenke(b.lisens, b.lisensside));
+  return ut;
+}
+async function visDagensBilde(fugl){
+  const img = $('fuglbilde'), kred = $('fuglkreditt'), b = (await bilderLovet)[fugl.navn];
+  img.alt = 'Bilde av ' + fugl.navn;
+  kred.textContent = '';
+  if (b){
+    img.onerror = () => { img.onerror = null; img.src = b.liten; };
+    img.src = b.liten.replace(/\/250px-/, '/500px-');
+    kred.append('Foto: ', kreditt(b), ', via Wikimedia Commons');
+    vis('fuglbilde');
+  } else if (fugl.bilde){ img.src = fugl.bilde; kred.textContent = 'Bilde: Wikipedia'; vis('fuglbilde'); }
+}
+function visBilder(bilder){
+  for (const r of settRader){
+    const b = bilder[r.navn]; if (!b) continue;
+    const img = document.createElement('img');
+    img.className = 'foto'; img.alt = ''; img.loading = 'lazy'; img.src = b.liten;
+    img.onerror = () => img.remove();
+    r.huk.querySelector('.boks').after(img);
+    const li = document.createElement('li');
+    li.append(r.navn + ': ', kreditt(b)); $('bildeliste').append(li);
+    vis('bildekreditt');
+  }
 }
 
 async function last(){
@@ -178,8 +331,7 @@ async function last(){
   if (d.fugl){
     $('fuglnavn').textContent = d.fugl.navn;
     $('fugltekst').textContent = d.fugl.tekst;
-    const kred = [];
-    if (d.fugl.bilde){ $('fuglbilde').src = d.fugl.bilde; $('fuglbilde').alt = 'Bilde av ' + d.fugl.navn; vis('fuglbilde'); kred.push('Bilde: Wikipedia'); }
+    visDagensBilde(d.fugl);
     if (d.fugl.lyd){
       const lyd = new Audio(d.fugl.lyd);
       $('lydknapp').onclick = () => {
@@ -187,9 +339,8 @@ async function last(){
         else { lyd.pause(); lyd.currentTime = 0; $('lydtekst').textContent = 'Hør sangen'; }
       };
       lyd.onended = () => $('lydtekst').textContent = 'Hør sangen';
-      vis('lydknapp'); kred.push('Lyd: ' + d.fugl.lyd_kilde);
+      vis('lydknapp'); $('lydkreditt').textContent = 'Lyd: ' + d.fugl.lyd_kilde;
     }
-    $('fuglkreditt').textContent = kred.join(' · ');
     vis('fuglkort');
   }
 
@@ -221,6 +372,246 @@ async function last(){
     $('oppdatert').textContent = 'Sist oppdatert ' + o.toLocaleTimeString('nb-NO',{hour:'2-digit',minute:'2-digit'}) + '. Vær fra Yr/MET.';
   }
 }
+
+// ---------- Fugler dere har sett (felles liste i Firebase) ----------
+// Verdiene under er ikke hemmelige. Det er sikkerhetsreglene i Firestore og familiekoden som beskytter lista.
+// Familiekoden skal ALDRI stå i denne fila, for alle kan lese den.
+const FIREBASE_CONFIG = {
+  apiKey: 'AIzaSyCZ7g9cR7zdV1J_THpbcdlufo4WVOCtCG8',
+  authDomain: 'naturapp-20e41.firebaseapp.com',
+  projectId: 'naturapp-20e41',
+  storageBucket: 'naturapp-20e41.firebasestorage.app',
+  messagingSenderId: '185911369246',
+  appId: '1:185911369246:web:ebc542fe79e9a03fb4d80f'
+};
+const FIREBASE_SDK = 'https://www.gstatic.com/firebasejs/13.5.1/';
+const KODE_NØKKEL = 'naturapp-familiekode';
+const HVEM_NØKKEL = 'naturapp-hvem';
+const FØRST_VIST = 8;
+// Farmor og Farfar er alltid med. Andre personer legges til i appen, slik at navnene ligger bak familiekoden og ikke i denne fila.
+const og = v => v.length < 2 ? v.join('') : v.slice(0, -1).join(', ') + ' og ' + v[v.length - 1];
+const FASTE = ['Farmor', 'Farfar'];
+// Stedene kan byttes ut ved å legge "hvor" i config.json
+let HVOR = ['I hagen', 'På fuglebrettet', 'I skogen', 'Ved fjorden', 'Et annet sted'];
+let åpenFugl = null;
+let settData = {}, settRader = [], visAlle = false, fs = null, dok = null, stoppLytting = null, ventetimer = null;
+
+const iÅr = () => String(new Date().getFullYear());
+const årsliste = år => {   // {Dompap: {antall: 2, hvem: ['Farmor'], hvor: ['I hagen']}}, bare fugler med gyldig antall
+  const ut = {}, valgte = (o, rekke) => {
+    const v = Object.keys(o && typeof o === 'object' ? o : {}).filter(k => o[k] === true);
+    return [...rekke.filter(k => v.includes(k)), ...v.filter(k => !rekke.includes(k))];
+  };
+  for (const [navn, f] of Object.entries(settData[år] || {}))
+    if (f && Number.isFinite(f.antall) && f.antall > 0) ut[navn] = {antall: Math.floor(f.antall), hvem: valgte(f.hvem, allePersoner()), hvor: valgte(f.hvor, HVOR)};
+  return ut;
+};
+// Ekstra personer ligger i sett.personer: {navn: tidspunkt de ble lagt til}, ved siden av årene
+const ekstraPersoner = () => {
+  const p = settData.personer;
+  return p && typeof p === 'object' ? Object.keys(p).filter(n => Number.isFinite(p[n]) && !FASTE.includes(n)).sort((a, b) => p[a] - p[b]) : [];
+};
+const allePersoner = () => [...FASTE, ...ekstraPersoner()];
+const rensKode = t => t.normalize('NFC').trim().toLowerCase().replace(/[\s\-–—]+/g, '-');
+
+function settFeil(tekst){
+  $('settfeil').textContent = tekst || '';
+  $('settfeil').classList.toggle('skjult', !tekst);
+}
+function visKodeskjema(feil){
+  if (stoppLytting) stoppLytting();
+  stoppLytting = null; dok = null;
+  $('settinnhold').classList.add('skjult');
+  $('kodeskjema').classList.remove('skjult');
+  $('kodeknapp').disabled = false; $('kodeknapp').textContent = 'Åpne lista';
+  settFeil(feil);
+}
+
+function visSett(){
+  const år = iÅr(), liste = årsliste(år);
+  const sette = Object.values(liste), arter = sette.length, totalt = sette.reduce((a, f) => a + f.antall, 0);
+  const sum = $('settsum'); sum.textContent = '';
+  if (arter){
+    const b = document.createElement('b'); b.textContent = arter;
+    sum.append(b, (arter === 1 ? ' fugleart' : ' ulike fuglearter') + ' i ' + år + ' · ' + totalt + (totalt === 1 ? '\u00a0fugl' : '\u00a0fugler') + ' til sammen');
+  } else sum.textContent = 'Ingen fugler krysset av i ' + år + ' ennå.';
+
+  const personer = {};
+  for (const f of sette) for (const h of f.hvem) personer[h] = (personer[h] || 0) + 1;
+  $('settpersoner').textContent = Object.entries(personer).map(([h, n]) => h + ': ' + n + (n === 1 ? ' art' : ' arter')).join(' · ');
+  $('settpersoner').classList.toggle('skjult', !Object.keys(personer).length);
+
+  settRader.forEach((r, i) => {
+    r.byggHvem();
+    const f = liste[r.navn], åpen = !!f && åpenFugl === r.navn;
+    r.li.classList.toggle('valgt', !!f);
+    r.li.classList.toggle('åpen', åpen);
+    r.li.classList.toggle('skjult', !visAlle && i >= FØRST_VIST && !f);
+    r.huk.setAttribute('aria-expanded', åpen);
+    r.sett.textContent = f ? ', sett' : ', ikke sett';
+    r.pil.classList.toggle('skjult', !f);
+    r.info.textContent = f && !åpen ? [f.antall + ' stk.', og(f.hvem), f.hvor.join(', ')].filter(Boolean).join(' · ') : '';
+    r.info.classList.toggle('skjult', !r.info.textContent);
+    r.detaljer.classList.toggle('skjult', !åpen);
+    r.tall.textContent = f ? f.antall : '';
+    r.færre.disabled = !f || f.antall < 2;
+    for (const [felt, verdi, b] of r.valg) b.setAttribute('aria-pressed', !!f && f[felt].includes(verdi));
+  });
+  $('settflere').textContent = visAlle ? 'Vis færre' : 'Vis alle ' + settRader.length + ' fuglene';
+  $('settflere').classList.toggle('skjult', settRader.length <= FØRST_VIST);
+
+  const ifjor = Object.keys(årsliste(år - 1)).length;
+  $('settifjor').textContent = 'I ' + (år - 1) + ' så dere ' + ifjor + (ifjor === 1 ? ' fugleart.' : ' ulike fuglearter.');
+  $('settifjor').classList.toggle('skjult', !ifjor);
+}
+
+function lagre(navn, ...par){   // par: [sti under fuglen, verdi], for eksempel [['hvem', 'Farmor'], true]
+  skriv(...par.flatMap(([sti, verdi]) => [new fs.FieldPath('sett', iÅr(), navn, ...sti), verdi]));
+}
+function skriv(...felt){
+  if (!dok) return;
+  fs.updateDoc(dok, ...felt)
+    .then(() => settFeil(''), () => settFeil('Det siste ble ikke lagret. Prøv en gang til litt senere.'));
+}
+
+function lagRader(fugler){
+  const mnd = new Date().getMonth() + 1;
+  const nå = f => (f.mnd || []).includes(mnd) ? 0 : 1;   // fugler som er her nå, kommer først
+  settRader = [...fugler].sort((a, b) => nå(a) - nå(b)).map(f => {
+    const nåFugl = () => årsliste(iÅr())[f.navn];
+    const lag = (type, klasse, tekst) => { const e = document.createElement(type); if (klasse) e.className = klasse; if (tekst) e.textContent = tekst; return e; };
+    const knapp = (klasse, tekst, trykk) => { const b = lag('button', klasse, tekst); b.type = 'button'; b.onclick = trykk; return b; };
+
+    const li = lag('li'), huk = knapp('huk', '', () => {
+      if (nåFugl()) åpenFugl = åpenFugl === f.navn ? null : f.navn;
+      else {   // ny avkryssing: foreslår den som sist ble valgt på denne telefonen
+        åpenFugl = f.navn;
+        let hvem = fjernet ? fjernet.hvem : [];
+        if (!fjernet) try { hvem = [localStorage.getItem(HVEM_NØKKEL)].filter(h => allePersoner().includes(h)); } catch(e){}
+        lagre(f.navn, [['antall'], fjernet ? fjernet.antall : 1], ...hvem.map(h => [['hvem', h], true]),
+          ...(fjernet ? fjernet.hvor : []).map(h => [['hvor', h], true]));
+        fjernet = null;
+      }
+      visSett();
+    });
+    let fjernet = null;   // husker valgene hvis noen fjerner fuglen ved et uhell
+    huk.innerHTML = '<span class="boks" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><svg class="pil" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+    const navn = lag('span', 'navn'), øverst = lag('span', '', f.navn), sett = lag('span', 'usynlig'), info = lag('span', 'kort-info'), pil = huk.querySelector('.pil');
+    øverst.append(sett); navn.append(øverst, info); pil.before(navn);
+
+    const antall = lag('div', 'antall'), tall = lag('b');
+    // increment gjør at begge kan trykke samtidig uten at noe går tapt
+    const færre = knapp('', '−', () => { if (nåFugl() && nåFugl().antall > 1) lagre(f.navn, [['antall'], fs.increment(-1)]); });
+    const flere = knapp('', '+', () => lagre(f.navn, [['antall'], fs.increment(1)]));
+    færre.setAttribute('aria-label', 'Én færre ' + f.navn.toLowerCase());
+    flere.setAttribute('aria-label', 'Én til ' + f.navn.toLowerCase());
+    antall.append(lag('span', '', 'Hvor mange?'), færre, tall, flere);
+
+    const valg = [];
+    const velg = (felt, v, på) => {
+      if (felt === 'hvem' && på) try { localStorage.setItem(HVEM_NØKKEL, v); } catch(e){}
+      lagre(f.navn, [[felt, v], på ? true : fs.deleteField()]);
+    };
+    const valgknapp = (felt, v) => {
+      const b = knapp('', v, () => velg(felt, v, !(nåFugl() && nåFugl()[felt].includes(v))));
+      valg.push([felt, v, b]);
+      return b;
+    };
+    const gruppe = (spørsmål, ...innhold) => { const g = lag('fieldset'); g.append(lag('legend', '', spørsmål), ...innhold); return g; };
+    const hvorRekke = lag('div', 'valg'); hvorRekke.append(...HVOR.map(v => valgknapp('hvor', v)));
+
+    // Personer: knappene bygges på nytt når noen legger til eller fjerner en person
+    const hvemRekke = lag('div', 'valg'), skjema = lag('form', 'personskjema skjult'), rad = lag('div', 'rad'), felt = lag('input'), egne = lag('div');
+    felt.type = 'text'; felt.maxLength = 20; felt.placeholder = 'Fornavn'; felt.autocomplete = 'off'; felt.setAttribute('aria-label', 'Navn på ny person');
+    const leggTil = lag('button', '', 'Legg til'); leggTil.type = 'submit';
+    rad.append(felt, leggTil); skjema.append(rad, egne);
+    const ny = knapp('ny', '+ Ny person', () => { skjema.classList.toggle('skjult'); ny.setAttribute('aria-expanded', !skjema.classList.contains('skjult')); if (!skjema.classList.contains('skjult')) felt.focus(); });
+    ny.setAttribute('aria-expanded', 'false');
+    skjema.onsubmit = e => {
+      e.preventDefault();
+      const navn = felt.value.replace(/[\s_]+/g, ' ').trim().slice(0, 20);
+      if (!navn) return;
+      const finnes = allePersoner().find(p => p.toLowerCase() === navn.toLowerCase());
+      if (!finnes) skriv(new fs.FieldPath('sett', 'personer', navn), Date.now());
+      velg('hvem', finnes || navn, true);
+      felt.value = ''; skjema.classList.add('skjult'); ny.setAttribute('aria-expanded', 'false'); ny.focus({preventScroll: true});
+    };
+    let bygd = null;
+    const byggHvem = () => {
+      const personer = allePersoner(), nøkkel = JSON.stringify(personer);
+      if (nøkkel === bygd) return;
+      bygd = nøkkel;
+      for (let i = valg.length; i--;) if (valg[i][0] === 'hvem') valg.splice(i, 1);
+      hvemRekke.replaceChildren(...personer.map(v => valgknapp('hvem', v)), ny);
+      egne.replaceChildren(...ekstraPersoner().map(v => knapp('fjernperson', 'Fjern ' + v + ' fra valgene', () => skriv(new fs.FieldPath('sett', 'personer', v), fs.deleteField()))));
+    };
+    const nederst = lag('div', 'nederst'), lukk = () => { åpenFugl = null; visSett(); huk.focus({preventScroll: true}); li.scrollIntoView({block: 'nearest'}); };
+    nederst.append(knapp('fjern', 'Fjern', () => { fjernet = nåFugl() || null; lagre(f.navn, [[], fs.deleteField()]); lukk(); }), knapp('ferdig', 'Ferdig', lukk));
+    const detaljer = lag('div', 'detaljer');
+    detaljer.append(antall, gruppe('Hvem så den?', hvemRekke, skjema), gruppe('Hvor?', hvorRekke), nederst);
+    li.append(huk, detaljer); $('settliste').append(li);
+    return {navn: f.navn, li, huk, sett, info, pil, detaljer, tall, færre, valg, byggHvem};
+  });
+  bilderLovet.then(visBilder);
+}
+
+function åpneListe(db, kode){
+  dok = fs.doc(db, 'familier', kode);
+  stoppLytting = fs.onSnapshot(dok, {includeMetadataChanges: true}, snap => {
+    if (!snap.exists()){
+      if (snap.metadata.fromCache){ settFeil('Får ikke kontakt med lista. Sjekk at telefonen er på nett.'); return; }
+      try { localStorage.removeItem(KODE_NØKKEL); } catch(e){}
+      visKodeskjema('Den koden finnes ikke. Sjekk at den er skrevet helt likt.');
+      return;
+    }
+    if (!$('kodeskjema').classList.contains('skjult') || $('settinnhold').classList.contains('skjult')){
+      try { localStorage.setItem(KODE_NØKKEL, kode); } catch(e){}
+      $('kodeskjema').classList.add('skjult'); $('settinnhold').classList.remove('skjult');
+      settFeil('');
+    }
+    settData = snap.get('sett') || {};
+    clearTimeout(ventetimer);
+    if (snap.metadata.hasPendingWrites)
+      ventetimer = setTimeout(() => { $('settstatus').textContent = 'Ikke på nett akkurat nå. Det dere har krysset av, sendes når telefonen er på nett igjen.'; }, 3000);
+    else $('settstatus').textContent = 'Alt er lagret, og hele familien ser samme liste.';
+    visSett();
+  }, () => visKodeskjema('Fikk ikke åpnet lista. Sjekk koden, eller prøv igjen litt senere.'));
+}
+
+async function startSett(){
+  if (!FIREBASE_CONFIG) return;
+  let db;
+  try {
+    const [fugler, app, firestore, cfg] = await Promise.all([
+      fuglerLovet,
+      import(FIREBASE_SDK + 'firebase-app.js'),
+      import(FIREBASE_SDK + 'firebase-firestore.js'),
+      fetch('config.json?' + Date.now()).then(r => r.json()).catch(() => ({}))]);
+    const egne = v => Array.isArray(v) ? [...new Set(v.filter(x => typeof x === 'string' && x.trim()))] : [];
+    if (egne(cfg.hvor).length) HVOR = egne(cfg.hvor);
+    fs = firestore;
+    // Lokal kopi på telefonen gjør at lista virker også uten nett
+    db = fs.initializeFirestore(app.initializeApp(FIREBASE_CONFIG),
+      {localCache: fs.persistentLocalCache({tabManager: fs.persistentMultipleTabManager()})});
+    lagRader(fugler);
+  } catch(e){ return; }   // resten av siden virker som før
+
+  $('settflere').onclick = () => { visAlle = !visAlle; visSett(); };
+  $('byttkode').onclick = () => { $('kode').value = ''; visKodeskjema(); $('kode').focus(); };
+  $('kodeskjema').onsubmit = e => {
+    e.preventDefault();
+    const kode = rensKode($('kode').value);
+    if (kode.length < 16 || kode.includes('/')){ settFeil('Koden er for kort. Skriv alle ordene, med bindestrek eller mellomrom mellom.'); return; }
+    settFeil(''); $('kodeknapp').disabled = true; $('kodeknapp').textContent = 'Åpner …';
+    if (stoppLytting) stoppLytting();
+    åpneListe(db, kode);
+  };
+  let kode = null;
+  try { kode = localStorage.getItem(KODE_NØKKEL); } catch(e){}
+  if (kode) åpneListe(db, kode); else visKodeskjema();
+  vis('settkort');
+}
+startSett();
 
 last();
 setInterval(last, 30 * 60 * 1000);
